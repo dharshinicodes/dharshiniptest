@@ -1,0 +1,852 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamSpace | Explore Your Creativity</title>
+
+<style>
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+    color: white;
+    min-height: 100vh;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffe66d;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: #ffe66d;
+}
+
+.theme-btn {
+    background: white;
+    color: #764ba2;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slideIn 1.2s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ffe66d;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #f1eaff;
+}
+
+.main-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ffe66d;
+    color: #4c3980;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* FLOATING CIRCLE */
+.hero-art {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe66d, #ff8a8a, #ff6ec7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 110px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {transform: translateY(0) rotate(0deg);}
+    50% {transform: translateY(-25px) rotate(8deg);}
+}
+
+/* SECTION */
+.section {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section > p {
+    margin-bottom: 40px;
+    color: #f1eaff;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    padding: 35px 25px;
+    border-radius: 22px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: rgba(255,255,255,0.28);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card .icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #f1eaff;
+}
+
+/* CLOCK */
+.clock-box {
+    margin: 50px auto;
+    padding: 30px;
+    max-width: 400px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+}
+
+#clock {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ffe66d;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(0,0,0,0.15);
+    margin-top: 50px;
+}
+
+/* DARK MODE */
+body.dark {
+    background: linear-gradient(135deg, #141e30, #243b55, #42275a);
+    background-size: 300% 300%;
+}
+
+body.dark .card,
+body.dark .clock-box {
+    background: rgba(0,0,0,0.25);
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 70px;
+    }
+
+    .hero-art {
+        width: 220px;
+        height: 220px;
+        font-size: 80px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">Dream<span>Space.</span> ✨</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#explore">Explore</a></li>
+        <li><a href="#about">About</a></li>
+    </ul>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Theme</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Welcome to <span>DreamSpace</span></h1>
+
+        <p>
+            A place where imagination meets creativity.
+            Explore new ideas, discover possibilities,
+            and make every moment extraordinary.
+        </p>
+
+        <button class="main-btn" onclick="exploreNow()">
+            Explore Now →
+        </button>
+    </div>
+
+    <div class="hero-art">
+        🚀
+    </div>
+
+</section>
+
+<!-- EXPLORE SECTION -->
+<section class="section" id="explore">
+
+    <h2>Explore Something Amazing 🌈</h2>
+
+    <p>Discover different spaces and unlock your creativity.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Creativity</h3>
+            <p>Think differently and turn your imagination into something beautiful.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Technology</h3>
+            <p>Discover the digital world and explore amazing innovations.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Innovation</h3>
+            <p>Explore new ideas and create something extraordinary.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌟</div>
+            <h3>Inspiration</h3>
+            <p>Stay motivated, dream bigger, and achieve your goals.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+
+    <h2>Make Every Moment Special 💫</h2>
+
+    <p>
+        DreamSpace is designed to bring creativity,
+        inspiration, and technology together.
+        Your imagination is the only limit!
+    </p>
+
+    <div class="clock-box">
+        <h3>⏰ Your Digital Clock</h3>
+        <div id="clock">00:00:00</div>
+    </div>
+
+    <button class="main-btn" onclick="showMessage()">
+        Click for a Surprise 🎁
+    </button>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Made with ❤️ & Creativity | DreamSpace © 2026</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// DARK / LIGHT MODE
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const button = document.querySelector(".theme-btn");
+
+    if(document.body.classList.contains("dark")) {
+        button.innerHTML = "☀️ Theme";
+    } else {
+        button.innerHTML = "🌙 Theme";
+    }
+}
+
+// EXPLORE BUTTON
+function exploreNow() {
+    document.getElementById("explore").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// SURPRISE BUTTON
+function showMessage() {
+    alert("✨ You are amazing! Keep dreaming and creating! 💖");
+}
+
+// DIGITAL CLOCK
+function updateClock() {
+    const now = new Date();
+
+    let hours = String(now.getHours()).padStart(2, '0');
+    let minutes = String(now.getMinutes()).padStart(2, '0');
+    let seconds = String(now.getSeconds()).padStart(2, '0');
+
+    document.getElementById("clock").innerHTML =
+        hours + ":" + minutes + ":" + seconds;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+</script>
+
+</body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamSpace | Explore Your Creativity</title>
+
+<style>
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+    color: white;
+    min-height: 100vh;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffe66d;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: #ffe66d;
+}
+
+.theme-btn {
+    background: white;
+    color: #764ba2;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slideIn 1.2s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ffe66d;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #f1eaff;
+}
+
+.main-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ffe66d;
+    color: #4c3980;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* FLOATING CIRCLE */
+.hero-art {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe66d, #ff8a8a, #ff6ec7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 110px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {transform: translateY(0) rotate(0deg);}
+    50% {transform: translateY(-25px) rotate(8deg);}
+}
+
+/* SECTION */
+.section {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section > p {
+    margin-bottom: 40px;
+    color: #f1eaff;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    padding: 35px 25px;
+    border-radius: 22px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: rgba(255,255,255,0.28);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card .icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #f1eaff;
+}
+
+/* CLOCK */
+.clock-box {
+    margin: 50px auto;
+    padding: 30px;
+    max-width: 400px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+}
+
+#clock {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ffe66d;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(0,0,0,0.15);
+    margin-top: 50px;
+}
+
+/* DARK MODE */
+body.dark {
+    background: linear-gradient(135deg, #141e30, #243b55, #42275a);
+    background-size: 300% 300%;
+}
+
+body.dark .card,
+body.dark .clock-box {
+    background: rgba(0,0,0,0.25);
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 70px;
+    }
+
+    .hero-art {
+        width: 220px;
+        height: 220px;
+        font-size: 80px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">Dream<span>Space.</span> ✨</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#explore">Explore</a></li>
+        <li><a href="#about">About</a></li>
+    </ul>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Theme</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Welcome to <span>DreamSpace</span></h1>
+
+        <p>
+            A place where imagination meets creativity.
+            Explore new ideas, discover possibilities,
+            and make every moment extraordinary.
+        </p>
+
+        <button class="main-btn" onclick="exploreNow()">
+            Explore Now →
+        </button>
+    </div>
+
+    <div class="hero-art">
+        🚀
+    </div>
+
+</section>
+
+<!-- EXPLORE SECTION -->
+<section class="section" id="explore">
+
+    <h2>Explore Something Amazing 🌈</h2>
+
+    <p>Discover different spaces and unlock your creativity.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Creativity</h3>
+            <p>Think differently and turn your imagination into something beautiful.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Technology</h3>
+            <p>Discover the digital world and explore amazing innovations.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Innovation</h3>
+            <p>Explore new ideas and create something extraordinary.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌟</div>
+            <h3>Inspiration</h3>
+            <p>Stay motivated, dream bigger, and achieve your goals.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+
+    <h2>Make Every Moment Special 💫</h2>
+
+    <p>
+        DreamSpace is designed to bring creativity,
+        inspiration, and technology together.
+        Your imagination is the only limit!
+    </p>
+
+    <div class="clock-box">
+        <h3>⏰ Your Digital Clock</h3>
+        <div id="clock">00:00:00</div>
+    </div>
+
+    <button class="main-btn" onclick="showMessage()">
+        Click for a Surprise 🎁
+    </button>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Made with ❤️ & Creativity | DreamSpace © 2026</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// DARK / LIGHT MODE
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const button = document.querySelector(".theme-btn");
+
+    if(document.body.classList.contains("dark")) {
+        button.innerHTML = "☀️ Theme";
+    } else {
+        button.innerHTML = "🌙 Theme";
+    }
+}
+
+// EXPLORE BUTTON
+function exploreNow() {
+    document.getElementById("explore").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// SURPRISE BUTTON
+function showMessage() {
+    alert("✨ You are amazing! Keep dreaming and creating! 💖");
+}
+
+// DIGITAL CLOCK
+function updateClock() {
+    const now = new Date();
+
+    let hours = String(now.getHours()).padStart(2, '0');
+    let minutes = String(now.getMinutes()).padStart(2, '0');
+    let seconds = String(now.getSeconds()).padStart(2, '0');
+
+    document.getElementById("clock").innerHTML =
+        hours + ":" + minutes + ":" + seconds;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+</script>
+
+</body>
+>>>>>>> a418070d7777ddcdc73f6823149ddfd2e6a9eb0f
+</html>
